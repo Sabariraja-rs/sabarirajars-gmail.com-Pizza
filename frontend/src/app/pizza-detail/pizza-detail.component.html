@@ -1,0 +1,37 @@
+<div class="build-wrapper">
+
+  <p class="info-text">
+    Pizzeria now gives you options to buils your own pizza.Customize your pizza by choosing ingredients
+  </p>
+
+  <table class="ingredient-table">
+    <tr *ngFor="let ing of ingredients">
+
+      <td>
+        <img class="img-cell img" [src]="ing.image" width="60" height="60">
+      </td>
+
+      <td class="name-cell">
+        <span class="name">{{ ing.tname }}</span>
+        <span class="price">₹{{ ing.price }}</span>
+      </td>
+
+      <td class="action-cell">
+        <input type="checkbox" [checked]="ing.inCart" (change)="toggleIngredient(ing, $event)">
+        <span class="add-text">Add</span>
+      </td>
+
+    </tr>
+  </table>
+
+  <div class="total">
+    Ingredient Total : ₹{{ ingredientstotal }}
+  </div>
+
+
+  <button class="build-btn">
+    Build Ur Pizza
+  </button>
+
+
+</div>

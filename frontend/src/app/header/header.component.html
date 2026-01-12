@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="left">
+    <span class="brand">Pizzeria</span>
+    <img src="https://png.pngtree.com/png-vector/20220705/ourmid/pngtree-pizza-logo-design-png-image_5683063.png"
+      class="logo" alt="logo" />
+    <nav class="menu">
+      <a routerLink="/">Home</a>
+      <a routerLink="/pizzas">Order Pizza</a>
+      <a routerLink="/build">Build Ur Pizza</a>
+    </nav>
+  </div>
+
+
+  <button class="cart-btn" routerLink="/cart">
+    🛒 Shopping Cart
+    <span class="cart-count" *ngIf="cartCount > 0">
+      {{ cartCount }}
+    </span>
+  </button>
+
+</header>

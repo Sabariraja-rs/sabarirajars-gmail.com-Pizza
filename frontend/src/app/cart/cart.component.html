@@ -1,0 +1,85 @@
+<div class="cart-page">
+
+  <div class="cart-left">
+
+    <h2 class="cart-title">My Cart</h2>
+    <hr />
+
+    <div *ngFor="let item of pizzas" class="cart-item">
+
+      <img [src]="item.image" alt="pizza" class="item-img" />
+
+      <div class="type-box">
+        <span class="type-circle" [class.veg]="item.foodtype === 'veg'" [class.nonveg]="item.foodtype === 'nonveg'">
+        </span>
+      </div>
+
+      <div class="item-info">
+        <div class="item-name">{{ item.name }}</div>
+        <div class="item-price">₹{{ item.price }}</div>
+      </div>
+
+      <div class="qty-box">
+        <button (click)="decreaseQty(item)">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increaseQty(item)">+</button>
+      </div>
+
+      <div class="item-total">
+        ₹{{ item.price * item.quantity }}
+      </div>
+
+      <button class="delete-btn" (click)="remove(item)">🗑</button>
+
+    </div>
+    <div *ngFor="let ing of ingredients" class="cart-item ingredient-item">
+
+      <img [src]="ing.image" class="item-img small" />
+
+      <div class="item-info">
+        <div class="item-name">{{ ing.tname || ing.name }}</div>
+        <div class="item-price">₹{{ ing.price }}</div>
+      </div>
+
+      <div class="qty-box empty"></div>
+
+      <div class="item-total">
+        ₹{{ ing.price }}
+      </div>
+
+      <button class="delete-btn" (click)="remove(ing)">🗑</button>
+
+    </div>
+
+
+  </div>
+
+  <div class="cart-right">
+
+    <h2 class="cart-title">The total amount of</h2>
+    <hr />
+
+    <div class="summary-row">
+      <span>Pizza</span>
+      <span>₹{{ getPizzaSubtotal() }}</span>
+    </div>
+
+    <div class="summary-row">
+      <span>Ingredients</span>
+      <span>₹{{ getIngredientTotal() }}</span>
+    </div>
+
+    <hr />
+
+    <div class="summary-total">
+      Total : ₹{{ getGrandTotal() }}
+    </div>
+
+    <div class="action-buttons">
+      <button class="pay-btn">Pay</button>
+      <button class="clear-btn" (click)="clearCart()">Clear</button>
+    </div>
+
+  </div>
+
+</div>

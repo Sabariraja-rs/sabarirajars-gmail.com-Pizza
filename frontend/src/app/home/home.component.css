@@ -1,0 +1,27 @@
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+.story {
+  text-align: center;
+}
+
+.two-column {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.delivery img{
+    width: 650px;
+    height: 400px;
+}
+
+.delivery txt h2{
+    margin-left: 15px;         
+    font-weight: 500;
+}
